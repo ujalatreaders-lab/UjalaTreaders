@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ujala Traders — Construction & Building Materials Marketplace</title>
+  <meta name="description"
+    content="Ujala Traders connects buyers with verified suppliers of cement, steel, bricks, sand and more — fair prices, doorstep delivery, from foundation to finish.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+    rel="stylesheet">
+  <!-- Bootstrap + Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+  <nav class="navbar navbar-expand-lg bm-navbar sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">UJALA <span>TRADERS</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain"
+        aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMain">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="products.html">All Products</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#contact">Contact</a></li>
+          <li class="nav-item"><a class="nav-link" href="admin-login.html"><i
+                class="bi bi-shield-lock me-1"></i>Admin</a></li>
+          <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+            <a class="btn btn-safety btn-sm" href="https://wa.me/923453055786" target="_blank" rel="noopener"><i
+                class="bi bi-whatsapp me-1"></i>Order on WhatsApp</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ================= HERO / BANNER ================= -->
+  <header class="bm-hero-banner">
+
+    <!-- Banner image — shown full-width, uncropped, nothing overlaid on top of it -->
+    <div class="hero-banner-media">
+      <img src="" alt="Ujala Traders — Your One Stop Building Solution" class="hero-banner-img d-none"
+        id="heroBannerImg">
+
+      <!-- Fallback (only shown if no banner image is set in Admin → Homepage Banner) -->
+      <div class="hero-fallback" id="heroFallback">
+        <div class="blueprint-grid"></div>
+        <div class="container position-relative py-4 py-lg-5">
+          <div class="row align-items-center g-5">
+            <div class="col-lg-7">
+              <div class="hero-eyebrow mb-3">// pakistan's material sourcing platform</div>
+              <h1 class="mb-3">Every Rupee.<br>Every Brick.<br><span class="text-safety">Verified.</span></h1>
+              <p class="lead mb-0">From foundation to finish — Ujala Traders connects you with thoroughly verified
+                suppliers of cement, steel, bricks and sand, at fair prices, delivered straight to your site.</p>
+            </div>
+            <div class="col-lg-5 d-none d-lg-block">
+              <svg viewBox="0 0 420 420" class="w-100" role="img"
+                aria-label="Illustration of a crane over a construction blueprint">
+                <circle cx="210" cy="210" r="190" fill="rgba(240,168,59,0.06)" />
+                <circle cx="210" cy="210" r="140" fill="none" stroke="rgba(240,168,59,0.25)" stroke-width="1"
+                  stroke-dasharray="4 6" />
+                <g stroke="#F0A83B" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="90" y1="330" x2="90" y2="90" />
+                  <line x1="90" y1="100" x2="300" y2="100" />
+                  <line x1="90" y1="130" x2="230" y2="100" />
+                  <line x1="60" y1="330" x2="120" y2="330" />
+                  <line x1="290" y1="100" x2="290" y2="150" />
+                </g>
+                <rect x="270" y="150" width="40" height="26" rx="3" fill="#C1502E" />
+                <line x1="290" y1="176" x2="290" y2="235" stroke="#3D6B82" stroke-width="4" />
+                <g fill="#E7E1D3">
+                  <rect x="240" y="235" width="100" height="18" />
+                  <rect x="250" y="253" width="80" height="18" />
+                  <rect x="260" y="271" width="60" height="18" />
+                </g>
+                <g stroke="rgba(255,255,255,0.35)" stroke-width="1.5">
+                  <line x1="240" y1="253" x2="340" y2="253" />
+                  <line x1="270" y1="235" x2="270" y2="289" />
+                  <line x1="300" y1="235" x2="300" y2="289" />
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Search + Call Now — a slim bar attached directly under the banner, so nothing ever sits on top of the image -->
+    <div class="hero-action-bar">
+      <div class="container">
+        <div class="d-flex flex-column flex-md-row align-items-stretch align-items-md-center gap-2 gap-md-3 py-2">
+          <form class="hero-search d-flex flex-grow-1" role="search"
+            onsubmit="window.location.href='products.html?q='+encodeURIComponent(this.q.value); return false;">
+            <input type="search" name="q" class="form-control" placeholder="Search cement, steel, bricks, sand…"
+              aria-label="Search materials">
+            <button class="btn btn-brick d-flex align-items-center px-3" type="submit"><i
+                class="bi bi-search"></i></button>
+          </form>
+          <div class="d-flex gap-2 flex-shrink-0">
+            <a href="products.html" class="btn btn-safety btn-sm"><i class="bi bi-grid-fill me-1"></i>Browse
+              Materials</a>
+            <a href="tel:+923453055786" class="btn btn-outline-steel btn-sm hero-call-btn"><i
+                class="bi bi-telephone-fill me-1"></i>Call Now</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= DAILY PRICE TICKER — posted below the banner ================= -->
+  <div class="bm-ticker d-flex align-items-center">
+    <div class="ticker-label"><i class="bi bi-broadcast"></i> Today's Rates</div>
+    <div class="ticker-track-wrap">
+      <div class="ticker-track" id="tickerTrack"></div>
+    </div>
+  </div>
+
+  <!-- ================= CATEGORIES ================= -->
+  <section class="py-5 py-lg-6" id="categories">
+    <div class="container py-3">
+      <div class="d-flex flex-column align-items-center text-center mb-5">
+        <div class="section-eyebrow mb-2">start with building essentials</div>
+        <h2 class="section-title mb-3">Shop by Category</h2>
+        <div class="section-rule"></div>
+      </div>
+      <div class="row g-3 g-md-4" id="categoryGrid"></div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT / TRUST ================= -->
+  <section class="py-5 py-lg-6 bg-concrete-2" id="about">
+    <div class="container py-3">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <div class="section-eyebrow mb-2">building trust since 2015</div>
+          <h2 class="section-title mb-3">Construction Materials, <span class="text-brick">Sourced Right.</span></h2>
+          <p class="text-rebar mb-4">Ujala Traders is Pakistan's digital marketplace for construction and building
+            materials, serving both B2B and B2C customers with trust and efficiency. We connect buyers with thoroughly
+            verified suppliers, offering fair and competitive pricing on essential products — from cement and steel to
+            sand and solar equipment.</p>
+          <p class="text-rebar mb-4">With a strong commitment to quality, transparency and convenience, we ensure
+            reliable, doorstep delivery from the foundation stage all the way to project completion. Our promise:
+            <strong class="text-graphite">we save every rupee.</strong></p>
+          <div class="row g-4 text-center text-lg-start">
+            <div class="col-6 col-lg-3" data-counter="19000">
+              <div class="stat-num text-brick" id="c1">19000</div>
+              <div class="small text-rebar text-uppercase">Happy Customers</div>
+            </div>
+            <div class="col-6 col-lg-3" data-counter="20">
+              <div class="stat-num text-brick" id="c2">20</div>
+              <div class="small text-rebar text-uppercase">Years Experience</div>
+            </div>
+            <div class="col-6 col-lg-3" data-counter="450">
+              <div class="stat-num text-brick" id="c3">450</div>
+              <div class="small text-rebar text-uppercase">Daily Deliveries</div>
+            </div>
+            <div class="col-6 col-lg-3">
+              <div class="stat-num text-brick">24/7</div>
+              <div class="small text-rebar text-uppercase">Support</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="row g-4">
+            <div class="col-sm-6">
+              <div class="feature-item flex-column bg-white p-4 rounded-bm shadow-bm h-100">
+                <div class="feature-icon mb-2"><i class="bi bi-patch-check-fill"></i></div>
+                <h4>Quality Assurance</h4>
+                <p>Every product is tested and verified to meet industry standards before it ships.</p>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="feature-item flex-column bg-white p-4 rounded-bm shadow-bm h-100">
+                <div class="feature-icon mb-2"><i class="bi bi-truck"></i></div>
+                <h4>Reliable Delivery</h4>
+                <p>On-time delivery with real-time tracking, right up to your site gate.</p>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="feature-item flex-column bg-white p-4 rounded-bm shadow-bm h-100">
+                <div class="feature-icon mb-2"><i class="bi bi-headset"></i></div>
+                <h4>Expert Support</h4>
+                <p>Dedicated account managers who understand construction timelines.</p>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="feature-item flex-column bg-white p-4 rounded-bm shadow-bm h-100">
+                <div class="feature-icon mb-2"><i class="bi bi-lightning-charge-fill"></i></div>
+                <h4>Flexible Scheduling</h4>
+                <p>Same-day delivery available for urgent site needs.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STATS BAND ================= -->
+  <section class="py-5 bg-graphite">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-6 col-md-3 stat-block">
+          <div class="stat-num">15+</div>
+          <div class="stat-label">Cities Served</div>
+        </div>
+        <div class="col-6 col-md-3 stat-block">
+          <div class="stat-num">180+</div>
+          <div class="stat-label">Verified Suppliers</div>
+        </div>
+        <div class="col-6 col-md-3 stat-block">
+          <div class="stat-num">50k+</div>
+          <div class="stat-label">Orders Delivered</div>
+        </div>
+        <div class="col-6 col-md-3 stat-block">
+          <div class="stat-num">4.8★</div>
+          <div class="stat-label">Average Rating</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= VIDEOS ================= -->
+  <section class="py-5 py-lg-6">
+    <div class="container py-3">
+      <div class="d-flex flex-wrap justify-content-between align-items-end mb-5 gap-3">
+        <div>
+          <div class="section-eyebrow mb-2">see it on-site</div>
+          <h2 class="section-title mb-0">Videos</h2>
+        </div>
+      </div>
+      <div class="row g-4" id="videosGrid"></div>
+      <p class="text-rebar text-center py-4 mb-0 d-none" id="videosEmpty">No videos uploaded yet — check back soon.</p>
+    </div>
+  </section>
+
+  <!-- ================= TESTIMONIALS ================= -->
+  <section class="py-5 py-lg-6 bg-concrete-2">
+    <div class="container py-3">
+      <div class="d-flex flex-column align-items-center text-center mb-5">
+        <div class="section-eyebrow mb-2">excellent · 4.8 out of 5</div>
+        <h2 class="section-title mb-2">What Contractors Say</h2>
+        <div class="testimonial-stars">★★★★★</div>
+      </div>
+      <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+
+          <div class="carousel-item active">
+            <div class="row g-4">
+              <div class="col-md-4">
+                <div class="testimonial-card">
+                  <div class="testimonial-stars">★★★★★</div>
+                  <p class="testimonial-text">"During my house construction I kept getting different opinions on which
+                    water tank to buy. Ujala Traders explained the real differences in simple terms — it felt like
+                    advice from someone experienced, not a sales pitch."</p>
+                  <div class="testimonial-author">Muhammad Ahmed</div>
+                  <div class="testimonial-role">Homeowner, Lahore</div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="testimonial-card">
+                  <div class="testimonial-stars">★★★★★</div>
+                  <p class="testimonial-text">"Cement ran out mid-project with 200 bags needed urgently. Ujala Traders
+                    confirmed availability within the hour and delivered the same evening — full quantity, expected
+                    quality."</p>
+                  <div class="testimonial-author">Talha Khalid</div>
+                  <div class="testimonial-role">Site Owner, Thokar Niaz Baig</div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="testimonial-card">
+                  <div class="testimonial-stars">★★★★★</div>
+                  <p class="testimonial-text">"Our first week of construction went wrong with every supplier. Ujala
+                    Traders' truck arrived exactly on time with the same quality promised. Our contractor said, 'Ab kaam
+                    rukay ga nahi.'"</p>
+                  <div class="testimonial-author">Afzal Hussain</div>
+                  <div class="testimonial-role">Homeowner, Lahore</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="carousel-item">
+            <div class="row g-4">
+              <div class="col-md-4">
+                <div class="testimonial-card">
+                  <div class="testimonial-stars">★★★★★</div>
+                  <p class="testimonial-text">"I urgently needed bulk steel with a tight deadline. Ujala Traders
+                    arranged it quickly with on-time delivery and consistent quality — genuinely reassuring."</p>
+                  <div class="testimonial-author">Shehroz Irfan</div>
+                  <div class="testimonial-role">Contractor</div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="testimonial-card">
+                  <div class="testimonial-stars">★★★★★</div>
+                  <p class="testimonial-text">"Rates were different on every platform and delivery was never reliable.
+                    Ujala Traders gave clear, reasonable rates and delivered my booked order within 24 hours, right to
+                    site."</p>
+                  <div class="testimonial-author">Muhammad Ammad</div>
+                  <div class="testimonial-role">Homeowner</div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="testimonial-card">
+                  <div class="testimonial-stars">★★★★★</div>
+                  <p class="testimonial-text">"I ordered crush and sand for a boundary wall. The GPS-enabled delivery
+                    tracking meant I never had to call and chase — it arrived exactly on schedule."</p>
+                  <div class="testimonial-author">Abad Malik</div>
+                  <div class="testimonial-role">Property Owner</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev"
+          style="width:5%;">
+          <span class="carousel-control-prev-icon" style="filter:invert(1) grayscale(1) brightness(0.4);"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next"
+          style="width:5%;">
+          <span class="carousel-control-next-icon" style="filter:invert(1) grayscale(1) brightness(0.4);"></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT / QUOTE ================= -->
+  <section class="py-5 py-lg-6" id="contact">
+    <div class="container py-3">
+      <div class="d-flex flex-column align-items-center text-center mb-5">
+        <div class="section-eyebrow mb-2">get in touch</div>
+        <h2 class="section-title mb-3">Request a Quote</h2>
+        <div class="section-rule"></div>
+        <p class="text-rebar mt-3" style="max-width:36rem;">Ready to start your project? Share the details and our team
+          will respond within 24 hours.</p>
+      </div>
+      <div class="row g-5">
+        <div class="col-lg-5">
+          <div class="d-flex gap-3 mb-4">
+            <div class="feature-icon"><i class="bi bi-telephone-fill"></i></div>
+            <div>
+              <h4>Phone</h4>
+              <p class="mb-0"><a href="tel:+923453055786" class="text-rebar">+923453055786</a></p>
+            </div>
+          </div>
+          <div class="d-flex gap-3 mb-4">
+            <div class="feature-icon"><i class="bi bi-envelope-fill"></i></div>
+            <div>
+              <h4>Email</h4>
+              <p class="mb-0"><a href="mailto:ujalatreaders@gmail.com
+" class="text-rebar">ujalatreaders@gmail.com
+                </a></p>
+              <p class="mb-0 small text-rebar">We'll respond within 24 hours</p>
+            </div>
+          </div>
+          <div class="d-flex gap-3 mb-4">
+            <div class="feature-icon"><i class="bi bi-geo-alt-fill"></i></div>
+            <div>
+              <h4>Address</h4>
+              <p class="mb-0 text-rebar">Julkay Stop, Mian Ferozepur Road, Lahore Pakistan</p>
+            </div>
+          </div>
+          <div class="p-3 rounded-bm" style="background: rgba(193,80,46,0.08); border:1px solid rgba(193,80,46,0.25);">
+            <strong class="text-brick"><i class="bi bi-lightning-charge-fill"></i> Emergency Orders</strong>
+            <p class="small text-rebar mb-0">Need materials urgently? Call our hotline for same-day delivery: <a
+                href="tel:+923453055786" class="text-brick">+923453055786</a></p>
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <div class="bm-form-panel">
+            <form id="quoteForm" novalidate>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label">Full Name *</label>
+                  <input type="text" class="form-control" name="name" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Email *</label>
+                  <input type="email" class="form-control" name="email" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Phone Number *</label>
+                  <input type="tel" class="form-control" name="phone" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">City *</label>
+                  <select class="form-select" name="city" required>
+                    <option value="">Select city</option>
+                    <option>Lahore</option>
+                    <option>Karachi</option>
+                    <option>Islamabad</option>
+                    <option>Faisalabad</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Project Details *</label>
+                  <textarea class="form-control" name="details" rows="4" required
+                    placeholder="Tell us what materials and quantities you need…"></textarea>
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn btn-brick"><i class="bi bi-send-fill me-1"></i>Send Message</button>
+                  <span id="quoteSuccess" class="text-steel small ms-3 d-none"><i class="bi bi-check-circle-fill"></i>
+                    Thanks! We'll be in touch shortly.</span>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="bm-footer pt-5">
+    <div class="container">
+      <div class="row g-4 pb-4">
+        <div class="col-lg-4">
+          <a href="index.html" class="navbar-brand d-inline-block mb-2">UJALA <span>TRADERS</span></a>
+          <p class="small">Your trusted partner for premium construction materials. Building dreams, one project at a
+            time.</p>
+          <div class="d-flex gap-2 mt-3">
+            <a href="#" class="social-dot"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="social-dot"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="social-dot"><i class="bi bi-linkedin"></i></a>
+            <a href="#" class="social-dot"><i class="bi bi-youtube"></i></a>
+            <a href="#" class="social-dot"><i class="bi bi-tiktok"></i></a>
+            <a href="https://wa.me/923453055786" class="social-dot"><i class="bi bi-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h5>Quick Links</h5>
+          <ul class="list-unstyled small d-flex flex-column gap-2">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#about">About Us</a></li>
+            <li><a href="products.html">All Products</a></li>
+            <li><a href="index.html#contact">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h5>Categories</h5>
+          <ul class="list-unstyled small d-flex flex-column gap-2" id="footerCats"></ul>
+        </div>
+        <div class="col-lg-3">
+          <h5>Contact Info</h5>
+          <ul class="list-unstyled small d-flex flex-column gap-2">
+            <li><i class="bi bi-telephone-fill me-2"></i>+92 345 3055786</li>
+            <li><i class="bi bi-envelope-fill me-2"></i>ujalatreaders@gmail.com
+            </li>
+            <li><i class="bi bi-geo-alt-fill me-2"></i>Julkay Stop, Mian Ferozepur Road, Lahore, Pakistan</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom py-3 text-center small">© Ujala Traders 2016–2026. All Rights Reserved.</div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/923453055786" class="wa-float" target="_blank" rel="noopener" aria-label="Order on WhatsApp"><i
+      class="bi bi-whatsapp"></i></a>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+  <script src="data.js"></script>
+  <script src="main.js"></script>
+</body>
+
+</html>

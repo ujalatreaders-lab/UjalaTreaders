@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Dashboard — Ujala Traders</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="admin-shell">
+
+<div class="row g-0">
+  <!-- Sidebar -->
+  <div class="col-lg-2 admin-sidebar d-flex flex-column">
+    <a href="index.html" class="brand text-decoration-none d-flex align-items-center">UJALA <span>TRADERS</span></a>
+    <nav class="py-3 flex-grow-1">
+      <a href="#overview" class="admin-nav-link active" data-tab="overview"><i class="bi bi-speedometer2"></i>Overview</a>
+      <a href="#products" class="admin-nav-link" data-tab="products"><i class="bi bi-box-seam-fill"></i>Products &amp; Prices</a>
+      <a href="#videos" class="admin-nav-link" data-tab="videos"><i class="bi bi-camera-reels-fill"></i>Videos</a>
+      <a href="#leads" class="admin-nav-link" data-tab="leads"><i class="bi bi-inbox-fill"></i>Quote Requests</a>
+      <a href="#settings" class="admin-nav-link" data-tab="settings"><i class="bi bi-image-fill"></i>Homepage Banner</a>
+      <a href="index.html" class="admin-nav-link"><i class="bi bi-globe2"></i>View Website</a>
+    </nav>
+    <button class="admin-nav-link border-0 bg-transparent text-start w-100" id="logoutBtn"><i class="bi bi-box-arrow-left"></i>Log Out</button>
+  </div>
+
+  <!-- Main -->
+  <div class="col-lg-10">
+    <div class="p-3 p-md-4">
+
+      <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+        <div>
+          <h1 class="h4 mb-0" style="text-transform:none; letter-spacing:0;">Welcome back, Admin</h1>
+          <p class="text-rebar small mb-0">Manage catalog pricing, inventory and customer inquiries.</p>
+        </div>
+        <a href="#products" class="btn btn-brick" data-tab-trigger="products"><i class="bi bi-plus-lg me-1"></i>Add Product</a>
+      </div>
+
+      <!-- ===== OVERVIEW TAB ===== -->
+      <div class="admin-tab" id="tab-overview">
+        <div class="row g-3 mb-4">
+          <div class="col-sm-6 col-xl-3">
+            <div class="kpi-card">
+              <div class="kpi-icon" style="background:var(--steel);"><i class="bi bi-box-seam-fill"></i></div>
+              <div><div class="kpi-num" id="kpiProducts">0</div><div class="kpi-label">Total Products</div></div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-xl-3">
+            <div class="kpi-card">
+              <div class="kpi-icon" style="background:var(--brick);"><i class="bi bi-tags-fill"></i></div>
+              <div><div class="kpi-num" id="kpiCats">0</div><div class="kpi-label">Categories</div></div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-xl-3">
+            <div class="kpi-card">
+              <div class="kpi-icon" style="background:var(--safety-dark);"><i class="bi bi-star-fill"></i></div>
+              <div><div class="kpi-num" id="kpiFeatured">0</div><div class="kpi-label">Featured Items</div></div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-xl-3">
+            <div class="kpi-card">
+              <div class="kpi-icon" style="background:var(--rebar);"><i class="bi bi-inbox-fill"></i></div>
+              <div><div class="kpi-num" id="kpiLeads">0</div><div class="kpi-label">Quote Requests</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-lg-7">
+            <div class="admin-card h-100">
+              <h6 class="text-uppercase text-rebar small mb-3" style="font-family:'Barlow Condensed',sans-serif;letter-spacing:.05em;">Products by Category</h6>
+              <div id="catBreakdown"></div>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="admin-card h-100">
+              <h6 class="text-uppercase text-rebar small mb-3" style="font-family:'Barlow Condensed',sans-serif;letter-spacing:.05em;">Recent Quote Requests</h6>
+              <div id="recentLeads"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== PRODUCTS TAB ===== -->
+      <div class="admin-tab d-none" id="tab-products">
+
+        <div class="admin-card mb-4">
+          <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+            <h6 class="text-uppercase text-rebar small mb-0" style="font-family:'Barlow Condensed',sans-serif;letter-spacing:.05em;">Category Cover Images</h6>
+            <p class="small text-rebar mb-0">Shown on the homepage category grid — upload a photo per category, resize it, or reset to the default icon.</p>
+          </div>
+          <div class="row g-3" id="categoryImageGrid"></div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <div class="admin-card" id="productFormCard">
+              <h6 class="text-uppercase text-rebar small mb-3" style="font-family:'Barlow Condensed',sans-serif;letter-spacing:.05em;" id="formTitle">Add New Product</h6>
+              <form id="productForm">
+                <input type="hidden" name="id" id="editId">
+                <div class="mb-3">
+                  <label class="form-label">Product Name *</label>
+                  <input type="text" class="form-control" name="name" required>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Category *</label>
+                  <select class="form-select" name="category" required></select>
+                </div>
+                <div class="row g-2 mb-3">
+                  <div class="col-6">
+                    <label class="form-label">Price (Rs) *</label>
+                    <input type="number" min="0" class="form-control" name="price" required>
+                  </div>
+                  <div class="col-6">
+                    <label class="form-label">Unit *</label>
+                    <input type="text" class="form-control" name="unit" placeholder="e.g. 50kg bag" required>
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Stock Quantity</label>
+                  <input type="number" min="0" class="form-control" name="stock" value="0">
+                </div>
+                <div class="form-check form-switch mb-3">
+                  <input class="form-check-input" type="checkbox" name="inStock" id="inStockCheck" checked>
+                  <label class="form-check-label small" for="inStockCheck">In Stock (uncheck to mark Out of Stock)</label>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Cover Image</label>
+                  <input type="url" class="form-control" name="image" id="productImageUrlInput" placeholder="https://example.com/photo.jpg">
+                  <div class="form-text">Paste a direct image link (jpg/png/webp) — or upload one from your device below.</div>
+                  <div class="mt-2">
+                    <label class="form-label small mb-1">Upload From Device</label>
+                    <input type="file" accept="image/*" class="form-control" id="productImageFileInput">
+                    <div class="form-text">Saved in this browser only. Leave both fields blank to keep using the category icon.</div>
+                  </div>
+                  <img id="imagePreview" src="" alt="" class="d-none mt-2 rounded-bm" style="height:80px;width:80px;object-fit:cover;border:1px solid rgba(27,31,34,0.1);">
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Description</label>
+                  <textarea class="form-control" name="desc" rows="3"></textarea>
+                </div>
+                <div class="form-check mb-3">
+                  <input class="form-check-input" type="checkbox" name="featured" id="featuredCheck">
+                  <label class="form-check-label small" for="featuredCheck">Show on homepage as Featured</label>
+                </div>
+                <div class="d-flex gap-2">
+                  <button type="submit" class="btn btn-brick flex-grow-1" id="submitBtn"><i class="bi bi-check-lg me-1"></i>Add Product</button>
+                  <button type="button" class="btn btn-outline-steel d-none" id="cancelEdit">Cancel</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="col-lg-8">
+            <div class="admin-card">
+              <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+                <h6 class="text-uppercase text-rebar small mb-0" style="font-family:'Barlow Condensed',sans-serif;letter-spacing:.05em;">All Products — Edit Prices Inline</h6>
+                <input type="search" id="adminSearch" class="form-control form-control-sm" style="width:200px;" placeholder="Search…">
+              </div>
+              <div class="table-responsive">
+                <table class="table table-bm align-middle">
+                  <thead>
+                    <tr>
+                      <th>Image</th>
+                      <th>Product</th>
+                      <th>Category</th>
+                      <th>Price (Rs)</th>
+                      <th>Unit</th>
+                      <th>Stock</th>
+                      <th>Featured</th>
+                      <th>In Stock</th>
+                      <th class="text-end">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="productTableBody"></tbody>
+                </table>
+              </div>
+              <p class="small text-rebar mb-0" id="noProductsMsg" style="display:none;">No products found.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== VIDEOS TAB ===== -->
+      <div class="admin-tab d-none" id="tab-videos">
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <div class="admin-card">
+              <h6 class="text-uppercase text-rebar small mb-3" style="font-family:'Barlow Condensed',sans-serif;letter-spacing:.05em;">Upload Video</h6>
+              <p class="small text-rebar">Uploaded videos appear in the Videos section on the homepage, in the order added.</p>
+              <form id="videoForm">
+                <div class="mb-3">
+                  <label class="form-label">Video Title</label>
+                  <input type="text" class="form-control" name="title" placeholder="e.g. Site Delivery Walkthrough" required>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Upload From Device</label>
+                  <input type="file" accept="video/*" class="form-control" id="videoFileInput" required>
+                  <div class="form-text">Saved on this device (browser storage). Keep clips under ~150MB for best performance.</div>
+                </div>
+                <video id="videoPreview" class="d-none w-100 mb-3 rounded-bm" style="max-height:180px;background:#000;" controls></video>
+                <button type="submit" class="btn btn-brick w-100"><i class="bi bi-cloud-upload-fill me-1"></i>Add Video</button>
+                <p class="text-steel small mt-2 d-none" id="videoSaved"><i class="bi bi-check-circle-fill"></i> Video added.</p>
+              </form>
+            </div>
+          </div>
+          <div class="col-lg-8">
+            <div class="admin-card">
+              <h6 class="text-uppercase text-rebar small mb-3" style="font-family:'Barlow Condensed',sans-serif;letter-spacing:.05em;">Uploaded Videos</h6>
+              <div class="row g-3" id="videoListGrid"></div>
+              <p class="small text-rebar mb-0" id="noVideosMsg" style="display:none;">No videos uploaded yet.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== SETTINGS TAB ===== -->
+      <div class="admin-tab d-none" id="tab-settings">
+
+        <div class="row g-4 mb-4">
+          <div class="col-lg-6">
+            <div class="admin-card">
+              <h6 class="text-uppercase text-rebar small mb-3" style="font-family:'Barlow Condensed',sans-serif;letter-spacing:.05em;">Site Logo</h6>
+              <p class="small text-rebar">Set the logo used across the site — paste a link, or upload an image straight from your device. Drag the slider to resize it.</p>
+              <form id="logoForm">
+                <div class="mb-3">
+                  <label class="form-label">Logo Image URL</label>
+                  <input type="url" class="form-control" id="logoUrlInput" placeholder="https://example.com/logo.png">
+                </div>
+                <div class="mb-3 text-center small text-rebar">— or —</div>
+                <div class="mb-3">
+                  <label class="form-label">Upload From Device</label>
+                  <input type="file" accept="image/*" class="form-control" id="logoFileInput">
+                  <div class="form-text">Saved in this browser only. PNG with a transparent background works best, ideally under 1MB.</div>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label d-flex justify-content-between">
+                    <span>Logo Size</span>
+                    <span class="font-mono text-steel"><span id="logoHeightVal">48</span>px</span>
+                  </label>
+                  <input type="range" min="24" max="140" step="2" class="form-range" id="logoHeightInput" value="48">
+                </div>
+                <div class="d-flex gap-2">
+                  <button type="submit" class="btn btn-brick"><i class="bi bi-check-lg me-1"></i>Save Logo</button>
+                  <button type="button" class="btn btn-outline-secondary" id="clearLogo">Reset to Default</button>
+                </div>
+                <p class="text-steel small mt-2 d-none" id="logoSaved"><i class="bi bi-check-circle-fill"></i> Saved. Refresh other pages to see it live.</p>
+              </form>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="admin-card">
+              <h6 class="text-uppercase text-rebar small mb-3" style="font-family:'Barlow Condensed',sans-serif;letter-spacing:.05em;">Logo Preview</h6>
+              <div style="border-radius:var(--radius);overflow:hidden;min-height:200px;background:var(--graphite);display:flex;align-items:center;justify-content:center;">
+                <img id="logoPreviewImg" src="logo.png" alt="Logo preview" style="height:48px;width:auto;background:#fff;border-radius:8px;padding:4px;">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <div class="admin-card">
+              <h6 class="text-uppercase text-rebar small mb-3" style="font-family:'Barlow Condensed',sans-serif;letter-spacing:.05em;">Homepage Banner Image</h6>
+              <p class="small text-rebar">Set a background photo for the homepage hero section. Paste a direct image link, or upload one from your device.</p>
+              <form id="settingsForm">
+                <div class="mb-3">
+                  <label class="form-label">Banner Image URL</label>
+                  <input type="url" class="form-control" name="heroImage" id="heroImageInput" placeholder="https://example.com/banner.jpg">
+                  <div class="form-text">Leave blank to use the default dark blueprint background.</div>
+                </div>
+                <div class="mb-3 text-center small text-rebar">— or —</div>
+                <div class="mb-3">
+                  <label class="form-label">Upload From Device</label>
+                  <input type="file" accept="image/*" class="form-control" id="heroImageFileInput">
+                  <div class="form-text">Saved in this browser only. A wide landscape photo under 2MB works best.</div>
+                </div>
+                <div class="d-flex gap-2">
+                  <button type="submit" class="btn btn-brick"><i class="bi bi-check-lg me-1"></i>Save Banner</button>
+                  <button type="button" class="btn btn-outline-secondary" id="clearBanner">Clear</button>
+                </div>
+                <p class="text-steel small mt-2 d-none" id="settingsSaved"><i class="bi bi-check-circle-fill"></i> Saved. Refresh the homepage to see it live.</p>
+              </form>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="admin-card">
+              <h6 class="text-uppercase text-rebar small mb-3" style="font-family:'Barlow Condensed',sans-serif;letter-spacing:.05em;">Banner Preview</h6>
+              <div id="bannerPreviewWrap" style="border-radius:var(--radius);overflow:hidden;height:200px;background:var(--graphite);display:flex;align-items:center;justify-content:center;">
+                <img id="bannerPreviewImg" src="" alt="Banner preview" class="d-none" style="width:100%;height:100%;object-fit:cover;">
+                <span id="bannerPreviewEmpty" class="text-white-50 small">No custom banner set</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== LEADS TAB ===== -->
+      <div class="admin-tab d-none" id="tab-leads">
+        <div class="admin-card">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h6 class="text-uppercase text-rebar small mb-0" style="font-family:'Barlow Condensed',sans-serif;letter-spacing:.05em;">Quote Requests from Website</h6>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-bm align-middle">
+              <thead>
+                <tr><th>Name</th><th>Contact</th><th>City</th><th>Details</th><th>Date</th></tr>
+              </thead>
+              <tbody id="leadsTableBody"></tbody>
+            </table>
+          </div>
+          <p class="small text-rebar mb-0" id="noLeadsMsg" style="display:none;">No quote requests yet.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script src="data.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

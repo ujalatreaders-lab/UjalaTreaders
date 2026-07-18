@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All Products — Ujala Traders</title>
+<meta name="description" content="Browse cement, bricks, sand, crush, steel, pipes, chemicals and more on Ujala Traders — Pakistan's construction material marketplace.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg bm-navbar sticky-top">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="index.html">UJALA <span>TRADERS</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMain">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link active" href="products.html">All Products</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#contact">Contact</a></li>
+        <li class="nav-item"><a class="nav-link" href="admin-login.html"><i class="bi bi-shield-lock me-1"></i>Admin</a></li>
+        <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+          <a class="btn btn-safety btn-sm" href="https://wa.me/923453055786" target="_blank" rel="noopener"><i class="bi bi-whatsapp me-1"></i>Order on WhatsApp</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<header class="bg-graphite py-5 position-relative overflow-hidden">
+  <div class="blueprint-grid"></div>
+  <div class="container position-relative">
+    <div class="section-eyebrow mb-2">// full catalog</div>
+    <h1 class="text-white mb-2" style="font-size:clamp(1.9rem,4vw,3rem);">All Materials</h1>
+    <p class="text-white-50 mb-0">Every price shown here is kept live by our admin team — always current, always fair.</p>
+  </div>
+</header>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4">
+
+      <!-- Sidebar filters -->
+      <div class="col-lg-3">
+        <div class="filter-panel mb-4">
+          <h6>Search</h6>
+          <div class="input-group">
+            <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+            <input type="search" id="searchInput" class="form-control" placeholder="Search materials…">
+          </div>
+        </div>
+        <div class="filter-panel">
+          <h6>Categories</h6>
+          <div id="catFilterList" class="d-flex flex-column gap-1"></div>
+        </div>
+      </div>
+
+      <!-- Product grid -->
+      <div class="col-lg-9">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+          <p class="mb-0 text-rebar small" id="resultsCount">Loading products…</p>
+          <select id="sortSelect" class="form-select form-select-sm" style="width:auto;">
+            <option value="default">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="name-asc">Name: A–Z</option>
+          </select>
+        </div>
+        <div class="row g-4" id="productGrid"></div>
+        <div id="emptyState" class="text-center py-5 d-none">
+          <i class="bi bi-search display-4 text-rebar"></i>
+          <p class="text-rebar mt-3 mb-0">No materials match your search. Try another keyword or category.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer class="bm-footer pt-5 mt-4">
+  <div class="container">
+    <div class="row g-4 pb-4">
+      <div class="col-lg-4">
+        <a href="index.html" class="navbar-brand d-inline-block mb-2">UJALA <span>TRADERS</span></a>
+        <p class="small">Your trusted partner for premium construction materials.</p>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h5>Quick Links</h5>
+        <ul class="list-unstyled small d-flex flex-column gap-2">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#about">About Us</a></li>
+          <li><a href="index.html#contact">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-3">
+        <h5>Categories</h5>
+        <ul class="list-unstyled small d-flex flex-column gap-2" id="footerCats"></ul>
+      </div>
+      <div class="col-lg-3">
+        <h5>Contact Info</h5>
+        <ul class="list-unstyled small d-flex flex-column gap-2">
+          <li><i class="bi bi-telephone-fill me-2"></i>+923453055786</li>
+          <li><i class="bi bi-envelope-fill me-2"></i>ujalatreaders@gmail.com
+</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom py-3 text-center small">© Ujala Traders 2019–2026. All Rights Reserved.</div>
+  </div>
+</footer>
+
+<a href="https://wa.me/923453055786" class="wa-float" target="_blank" rel="noopener" aria-label="Order on WhatsApp"><i class="bi bi-whatsapp"></i></a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script src="data.js"></script>
+<script src="main.js"></script>
+<script src="products.js"></script>
+</body>
+</html>

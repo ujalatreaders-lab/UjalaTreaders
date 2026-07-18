@@ -1,0 +1,606 @@
+/* =========================================================
+   Ujala Traders Design Tokens
+   Palette:
+     --graphite   #1B1F22  (deep structural dark)
+     --steel      #2E5266  (primary / trust)
+     --steel-2    #3D6B82  (steel, lighter step)
+     --brick      #C1502E  (accent / CTA-adjacent)
+     --safety     #F0A83B  (action / highlight — "safety yellow")
+     --concrete   #F1EDE4  (page background)
+     --concrete-2 #E7E1D3  (panel background)
+     --rebar      #6B7280  (secondary text / rule)
+   Type:
+     Display: 'Barlow Condensed' (industrial, stencil-adjacent)
+     Body:    'Inter'
+     Utility/Data: 'JetBrains Mono' (price tags, specs — reads like a spec sheet)
+   ========================================================= */
+
+:root {
+  --graphite: #1B1F22;
+  --graphite-2: #262B2F;
+  --steel: #2E5266;
+  --steel-2: #3D6B82;
+  --brick: #C1502E;
+  --brick-dark: #A03F22;
+  --safety: #F0A83B;
+  --safety-dark: #D6902A;
+  --concrete: #F1EDE4;
+  --concrete-2: #E7E1D3;
+  --rebar: #6B7280;
+  --ink: #1B1F22;
+  --white: #FFFFFF;
+
+  --radius: 6px;
+  --shadow-soft: 0 8px 24px rgba(27, 31, 34, 0.08);
+  --shadow-strong: 0 16px 40px rgba(27, 31, 34, 0.18);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--concrete);
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6, .display-font {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--graphite);
+  line-height: 1.1;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+a { text-decoration: none; }
+
+.text-brick { color: var(--brick) !important; }
+.text-steel { color: var(--steel) !important; }
+.text-safety { color: var(--safety) !important; }
+.text-rebar { color: var(--rebar) !important; }
+.bg-graphite { background: var(--graphite) !important; }
+.bg-steel { background: var(--steel) !important; }
+.bg-concrete-2 { background: var(--concrete-2) !important; }
+
+/* ---------- Buttons ---------- */
+.btn-brick {
+  background: var(--brick);
+  border: 2px solid var(--brick);
+  color: var(--white);
+  font-family: 'Barlow Condensed', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+  border-radius: var(--radius);
+  padding: 0.65rem 1.5rem;
+  transition: all 0.2s ease;
+}
+.btn-brick:hover, .btn-brick:focus {
+  background: var(--brick-dark);
+  border-color: var(--brick-dark);
+  color: var(--white);
+  transform: translateY(-1px);
+}
+
+.btn-safety {
+  background: var(--safety);
+  border: 2px solid var(--safety);
+  color: var(--graphite);
+  font-family: 'Barlow Condensed', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+  border-radius: var(--radius);
+  padding: 0.65rem 1.5rem;
+  transition: all 0.2s ease;
+}
+.btn-safety:hover, .btn-safety:focus {
+  background: var(--safety-dark);
+  border-color: var(--safety-dark);
+  color: var(--graphite);
+  transform: translateY(-1px);
+}
+
+.btn-outline-steel {
+  background: transparent;
+  border: 2px solid var(--steel);
+  color: var(--steel);
+  font-family: 'Barlow Condensed', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+  border-radius: var(--radius);
+  padding: 0.6rem 1.4rem;
+  transition: all 0.2s ease;
+}
+.btn-outline-steel:hover { background: var(--steel); color: var(--white); }
+
+.btn:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 3px solid var(--safety);
+  outline-offset: 2px;
+}
+
+/* ---------- Navbar ---------- */
+.bm-navbar {
+  background: var(--graphite);
+  padding: 0.65rem 0;
+  border-bottom: 3px solid var(--safety);
+}
+.bm-navbar .navbar-brand {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 1.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--white) !important;
+}
+.bm-navbar .navbar-brand span { color: var(--safety); }
+.bm-navbar .nav-link {
+  color: rgba(255,255,255,0.85) !important;
+  font-family: 'Barlow Condensed', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.5rem 1rem !important;
+  transition: color 0.15s ease;
+}
+.bm-navbar .nav-link:hover, .bm-navbar .nav-link.active { color: var(--safety) !important; }
+.bm-navbar .navbar-toggler { border-color: rgba(255,255,255,0.4); }
+
+/* ---------- Hero / Banner ---------- */
+.bm-hero-banner {
+  position: relative;
+  background: var(--graphite);
+  overflow: hidden;
+  color: var(--white);
+}
+
+/* The banner photo itself — full width, uncropped (height:auto), so the
+   whole graphic (logo, headline, product strip, contact footer) always
+   stays fully visible with nothing drawn on top of it. */
+.hero-banner-media { position: relative; width: 100%; line-height: 0; }
+.hero-banner-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Fallback hero (text + illustration) — only used when no banner image
+   is set from Admin → Homepage Banner. */
+.hero-fallback {
+  position: relative;
+  background: var(--graphite);
+  padding-block: 2.5rem;
+}
+.hero-fallback .blueprint-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(240,168,59,0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(240,168,59,0.09) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: radial-gradient(ellipse at 70% 40%, black 10%, transparent 75%);
+  pointer-events: none;
+}
+.hero-fallback .hero-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--safety);
+  letter-spacing: 0.12em;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+.hero-fallback h1 {
+  color: var(--white);
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+}
+.hero-fallback .lead {
+  color: rgba(255,255,255,0.78);
+  max-width: 46rem;
+}
+
+/* Search + Call Now bar — sits directly under the banner image (never
+   overlapping it), styled to read as a continuation of the banner. */
+.hero-action-bar {
+  background: var(--graphite);
+  border-top: 2px solid var(--safety);
+}
+.hero-search {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 0.35rem;
+  box-shadow: var(--shadow-soft);
+}
+.hero-search input {
+  border: none;
+  padding: 0.55rem 1rem;
+}
+.hero-search input:focus { box-shadow: none; }
+.hero-call-btn { border-color: rgba(255,255,255,.5); color: #fff; }
+.hero-call-btn:hover { background: var(--steel); border-color: var(--steel); color: #fff; }
+
+/* ---------- Price Ticker (signature element) ---------- */
+.bm-ticker {
+  background: var(--steel);
+  border-top: 1px solid rgba(255,255,255,0.12);
+  overflow: hidden;
+  position: relative;
+}
+.bm-ticker .ticker-label {
+  background: var(--safety);
+  color: var(--graphite);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.85rem;
+  padding: 0.55rem 1rem;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  z-index: 2;
+}
+.ticker-track-wrap {
+  overflow: hidden;
+  flex: 1;
+}
+.ticker-track {
+  display: flex;
+  gap: 2.5rem;
+  white-space: nowrap;
+  animation: bm-scroll 32s linear infinite;
+  padding: 0.55rem 0;
+  width: max-content;
+}
+.bm-ticker:hover .ticker-track { animation-play-state: paused; }
+.ticker-item {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  color: var(--white);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.ticker-item .t-name { color: rgba(255,255,255,0.7); }
+.ticker-item .t-price { font-weight: 700; color: var(--safety); }
+@keyframes bm-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track { animation: none; }
+}
+
+/* ---------- Section headers ---------- */
+.section-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--brick);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.section-title { font-size: clamp(1.8rem, 3vw, 2.6rem); }
+.section-rule {
+  width: 64px;
+  height: 4px;
+  background: var(--safety);
+  border-radius: 2px;
+}
+
+/* ---------- Category cards ---------- */
+.cat-card {
+  background: var(--white);
+  border: 1px solid rgba(27,31,34,0.08);
+  border-radius: var(--radius);
+  padding: 1.6rem 1.2rem;
+  text-align: center;
+  height: 100%;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  color: var(--ink);
+  display: block;
+}
+.cat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-soft);
+  border-color: var(--safety);
+  color: var(--ink);
+}
+.cat-card .cat-icon {
+  width: 58px; height: 58px;
+  border-radius: 50%;
+  background: var(--concrete-2);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 0.9rem;
+  font-size: 1.5rem;
+  color: var(--steel);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.cat-card:hover .cat-icon { background: var(--brick); color: var(--white); }
+.cat-card .cat-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+.cat-card h3 {
+  font-size: 1.05rem;
+  margin-bottom: 0.2rem;
+}
+.cat-card p { font-size: 0.85rem; color: var(--rebar); margin: 0; }
+
+/* ---------- Product cards ---------- */
+.product-card {
+  background: var(--white);
+  border: 1px solid rgba(27,31,34,0.08);
+  border-radius: var(--radius);
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.product-card:hover { box-shadow: var(--shadow-soft); transform: translateY(-3px); }
+.product-media {
+  background: var(--concrete-2);
+  height: 130px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2.4rem;
+  color: var(--steel);
+  position: relative;
+}
+.product-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.product-media .badge-featured {
+  position: absolute; top: 0.6rem; left: 0.6rem;
+  background: var(--brick); color: var(--white);
+  font-family: 'Barlow Condensed', sans-serif;
+  text-transform: uppercase; letter-spacing: 0.05em;
+  font-size: 0.7rem; padding: 0.25rem 0.55rem; border-radius: 3px;
+}
+.product-media .badge-out-of-stock {
+  left: auto; right: 0.6rem;
+  background: var(--rebar);
+}
+.product-out-of-stock .product-media img { opacity: 0.55; filter: grayscale(35%); }
+.product-out-of-stock .product-name { color: var(--rebar); }
+
+/* ---------- Videos ---------- */
+.video-media {
+  background: var(--graphite);
+  aspect-ratio: 16 / 9;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.video-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.product-body { padding: 1rem 1.1rem 1.1rem; display: flex; flex-direction: column; flex: 1; }
+.product-cat { font-size: 0.72rem; color: var(--rebar); text-transform: uppercase; letter-spacing: 0.06em; font-family: 'JetBrains Mono', monospace; }
+.product-name { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1.15rem; text-transform: none; letter-spacing: 0; margin: 0.15rem 0 0.35rem; }
+.product-desc { font-size: 0.83rem; color: var(--rebar); flex: 1; margin-bottom: 0.8rem; }
+.product-footer { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.product-price { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: var(--brick); font-size: 1.05rem; }
+.product-unit { font-size: 0.72rem; color: var(--rebar); display: block; font-family: 'JetBrains Mono', monospace; }
+
+/* ---------- Stats ---------- */
+.stat-block { text-align: center; }
+.stat-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--safety);
+}
+.stat-label { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; color: rgba(255,255,255,0.75); }
+
+/* ---------- Why choose us ---------- */
+.feature-item { display: flex; gap: 1rem; align-items: flex-start; }
+.feature-icon {
+  flex-shrink: 0;
+  width: 48px; height: 48px; border-radius: 10px;
+  background: var(--concrete-2);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--steel); font-size: 1.3rem;
+}
+.feature-item h4 { font-size: 1.05rem; text-transform: none; letter-spacing: 0; margin-bottom: 0.2rem; }
+.feature-item p { color: var(--rebar); font-size: 0.9rem; margin: 0; }
+
+/* ---------- Testimonials ---------- */
+.testimonial-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 1.6rem;
+  border: 1px solid rgba(27,31,34,0.08);
+  height: 100%;
+}
+.testimonial-stars { color: var(--safety); letter-spacing: 2px; }
+.testimonial-text { font-size: 0.92rem; color: var(--ink); margin: 0.8rem 0 1rem; }
+.testimonial-author { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: none; letter-spacing: 0; }
+.testimonial-role { font-size: 0.78rem; color: var(--rebar); }
+
+/* ---------- Forms ---------- */
+.bm-form-panel {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 2rem;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid rgba(27,31,34,0.06);
+}
+.form-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--graphite);
+}
+.form-control, .form-select {
+  border-radius: 4px;
+  border: 1.5px solid rgba(27,31,34,0.15);
+  padding: 0.6rem 0.85rem;
+}
+.form-control:focus, .form-select:focus {
+  border-color: var(--steel);
+  box-shadow: 0 0 0 3px rgba(46,82,102,0.15);
+}
+
+/* ---------- Footer ---------- */
+.bm-footer { background: var(--graphite); color: rgba(255,255,255,0.75); }
+.bm-footer h5 {
+  color: var(--white);
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+.bm-footer a { color: rgba(255,255,255,0.65); }
+.bm-footer a:hover { color: var(--safety); }
+.bm-footer .footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.1);
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.5);
+}
+.social-dot {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--white);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.social-dot:hover { background: var(--safety); color: var(--graphite); }
+
+/* ---------- WhatsApp float ---------- */
+.wa-float {
+  position: fixed;
+  bottom: 22px; right: 22px;
+  width: 58px; height: 58px;
+  border-radius: 50%;
+  background: #25D366;
+  color: var(--white);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.6rem;
+  box-shadow: var(--shadow-strong);
+  z-index: 1050;
+  transition: transform 0.2s ease;
+}
+.wa-float:hover { transform: scale(1.08); color: var(--white); }
+
+/* ---------- Filters (products page) ---------- */
+.filter-panel {
+  background: var(--white);
+  border-radius: var(--radius);
+  border: 1px solid rgba(27,31,34,0.08);
+  padding: 1.3rem;
+}
+.filter-panel h6 {
+  font-family: 'Barlow Condensed', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.85rem;
+  color: var(--rebar);
+  margin-bottom: 0.7rem;
+}
+.cat-filter-btn {
+  display: flex; align-items: center; justify-content: space-between;
+  width: 100%; text-align: left;
+  background: transparent; border: none;
+  padding: 0.45rem 0.6rem; border-radius: 4px;
+  font-size: 0.88rem; color: var(--ink);
+  transition: background 0.15s ease;
+}
+.cat-filter-btn:hover { background: var(--concrete-2); }
+.cat-filter-btn.active { background: var(--steel); color: var(--white); }
+.cat-filter-btn .count {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+
+/* ---------- Admin ---------- */
+.admin-shell { min-height: 100vh; background: var(--concrete); }
+.admin-sidebar {
+  background: var(--graphite);
+  min-height: 100vh;
+  color: rgba(255,255,255,0.85);
+}
+.admin-sidebar .brand {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800; text-transform: uppercase;
+  color: var(--white); font-size: 1.3rem;
+  padding: 1.2rem 1.4rem;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.admin-sidebar .brand span { color: var(--safety); }
+.admin-nav-link {
+  display: flex; align-items: center; gap: 0.7rem;
+  padding: 0.75rem 1.4rem;
+  color: rgba(255,255,255,0.75);
+  font-weight: 500; font-size: 0.92rem;
+  border-left: 3px solid transparent;
+}
+.admin-nav-link:hover { background: rgba(255,255,255,0.05); color: var(--white); }
+.admin-nav-link.active { border-left-color: var(--safety); background: rgba(255,255,255,0.06); color: var(--white); }
+
+.admin-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  border: 1px solid rgba(27,31,34,0.08);
+  padding: 1.4rem;
+}
+.kpi-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  border: 1px solid rgba(27,31,34,0.08);
+  padding: 1.2rem 1.4rem;
+  display: flex; align-items: center; gap: 1rem;
+}
+.kpi-icon {
+  width: 46px; height: 46px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; color: var(--white);
+}
+.kpi-num { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 1.6rem; color: var(--graphite); }
+.kpi-label { font-size: 0.78rem; color: var(--rebar); text-transform: uppercase; letter-spacing: 0.05em; }
+
+.table-bm thead th {
+  font-family: 'Barlow Condensed', sans-serif;
+  text-transform: uppercase; letter-spacing: 0.04em;
+  font-size: 0.78rem; color: var(--rebar);
+  border-bottom: 2px solid var(--concrete-2);
+}
+.table-bm td { vertical-align: middle; font-size: 0.9rem; }
+.table-bm .price-edit {
+  width: 130px;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.login-shell {
+  min-height: 100vh;
+  background: var(--graphite);
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Utility */
+.rounded-bm { border-radius: var(--radius); }
+.shadow-bm { box-shadow: var(--shadow-soft); }
+.divider-safety { height: 4px; width: 64px; background: var(--safety); border-radius: 2px; }
+
+@media (max-width: 767.98px) {
+  .hero-fallback { text-align: left; }
+  .admin-sidebar { min-height: auto; }
+}
